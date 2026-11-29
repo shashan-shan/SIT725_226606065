@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recipes - SIT 725 Prac 4</title>
+    <meta name="description" content="Recipe app with MongoDB (SIT 725)">
+    <meta property="og:title" content="Recipes">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Recipe app with MongoDB">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav>
+        <div class="nav-wrapper navbar-size">
+            <a href="#" class="brand-logo"><img src="images/chef-logo.png" alt="Chef logo"> Recipes</a>
+            <ul id="nav-mobile" class="right hide-on-med-and-down">
+                <li><a target="_blank" href="https://github.com/">GitHub</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-body">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 center-align">
+                    <h1 id="heading">Lets cook</h1>
+                    <p class="flow-text">A recipe app built with Express, Materialize and MongoDB.</p>
+                </div>
+                <div class="col s12 center-align">
+                    <img class="materialboxed materialboxed-image" src="images/kitchen-hero.jpg" alt="Kitchen">
+                </div>
+                <div class="col s12 center-align">
+                    <a class="waves-effect waves-light btn add-recipe-button modal-trigger" data-target="modal1">
+                        <i class="material-icons left">restaurant_menu</i>Add Recipe
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recipe cards -->
+            <div class="row" id="card-section"></div>
+        </div>
+
+        <div id="modal1" class="modal modal-fixed-footer">
+            <div class="row modal-content">
+                <h4 class="modal-heading">Share a Recipe</h4>
+                <form class="col s12" id="recipe-form">
+                    <div class="row">
+                        <div class="input-field col s12">
+                            <input id="recipe_name" type="text" class="validate" required minlength="3">
+                            <label for="recipe_name">Recipe Name</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-field col s6">
+                            <input id="cook_time" type="number" class="validate" min="1" required>
+                            <label for="cook_time">Cook Time (mins)</label>
+                        </div>
+                        <div class="input-field col s6">
+                            <input id="servings" type="number" class="validate" min="1">
+                            <label for="servings">Servings</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-field col s12">
+                            <input id="image_url" type="text" class="validate" required>
+                            <label for="image_url">Image URL</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-field col s12">
+                            <textarea id="recipe_summary" class="materialize-textarea" maxlength="500"></textarea>
+                            <label for="recipe_summary">Description</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="input-field col s12 center-align">
+                            <a class="waves-effect waves-light btn" id="formSubmit">Submit</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="js/scripts.js"></script>
+</body>
+</html>
