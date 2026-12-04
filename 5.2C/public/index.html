@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Books Catalog</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 12px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 8px; cursor: pointer; }
+    .title { font-weight: bold; }
+    .author { color: #555; }
+    button { padding: 8px 14px; cursor: pointer; }
+    .top { text-align: center; }
+    #bookDetails { padding: 12px; border: 1px solid #ddd; border-radius: 6px; }
+    #bookDetails:empty { display: none; }
+    #bookDetails p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>Books Catalogue developed by s226606065</h1>
+    <p>Click the button below to get all books from the server:</p>
+    <button id="getBooksBtn">Get all books</button>
+  </div>
+  <ul id="booksList"></ul>
+  <div id="bookDetails"></div>
+
+  <script>
+    const list = document.getElementById('booksList');
+    const details = document.getElementById('bookDetails');
+
+    function render(items) {
+      list.innerHTML = '';
+      if (!Array.isArray(items) || items.length === 0) {
+        list.textContent = 'No books';
+        return;
+      }
+      for (const book of items) {
+        const li = document.createElement('li');
+        const title = document.createElement('div');
+        title.className = 'title';
+        title.textContent = book.title;
+        const price = document.createElement('div');
+        price.className = 'author';
+        price.textContent = `${book.price} AUD`;
+        li.appendChild(title);
+        li.appendChild(price);
+        li.addEventListener('click', () => showBook(book.id));
+        list.appendChild(li);
+      }
+    }
+
+    async function showBook(id) {
+      try {
+        const res = await fetch(`/api/books/${id}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const body = await res.json();
+        const b = body.data;
+        details.innerHTML = '';
+        const rows = [
+          ['Title', b.title],
+          ['Author', b.author],
+          ['Year', b.year],
+          ['Genre', b.genre],
+          ['Summary', b.summary],
+          ['Price (AUD)', b.price]
+        ];
+        for (const [label, value] of rows) {
+          const p = document.createElement('p');
+          p.textContent = `${label}: ${value}`;
+          details.appendChild(p);
+        }
+      } catch (err) {
+        console.error('Error fetching book:', err);
+        details.textContent = 'Error fetching book details.';
+      }
+    }
+
+    // Fetch all books
+    document.getElementById('getBooksBtn').addEventListener('click', async () => {
+      details.innerHTML = '';
+      list.textContent = 'Loading...';
+      try {
+        const res = await fetch('/api/books');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const body = await res.json(); // { statusCode, data, message }
+        render(body.data);
+      } catch (err) {
+        console.error('Error fetching books:', err);
+        list.textContent = 'Error fetching books.';
+      }
+    });
+  </script>
+</body>
+</html>
