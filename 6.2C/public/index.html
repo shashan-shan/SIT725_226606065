@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Books Catalog</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 12px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 8px; }
+    .title { font-weight: bold; }
+    .author { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Books Catalog</h1>
+  <p>Books loaded from <code>/api/books</code>:</p>
+  <ul id="booksList"></ul>
+
+  <script>
+    const list = document.getElementById('booksList');
+
+    function render(items) {
+      list.innerHTML = '';
+      if (!Array.isArray(items) || items.length === 0) {
+        list.textContent = 'No books';
+        return;
+      }
+      for (const book of items) {
+        const li = document.createElement('li');
+        const title = document.createElement('div');
+        title.className = 'title';
+        title.textContent = book.title;
+        const author = document.createElement('div');
+        author.className = 'author';
+        author.textContent = book.author;
+        li.appendChild(title);
+        li.appendChild(author);
+        list.appendChild(li);
+      }
+    }
+
+    // Fetch all books
+    window.addEventListener('DOMContentLoaded', async () => {
+      list.textContent = 'Loading...';
+      try {
+        const res = await fetch('/api/books');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const body = await res.json(); // { statusCode, data, message }
+        render(body.data);
+      } catch (err) {
+        console.error('Error fetching books:', err);
+        list.textContent = 'Error fetching books.';
+      }
+    });
+  </script>
+</body>
+</html>
